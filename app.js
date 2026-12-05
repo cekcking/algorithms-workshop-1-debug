@@ -16,30 +16,38 @@ const minutesPerTask = 25    // минут на одно задание
 const bonusMinutes = "10"    // бонусные минуты (приходят из настроек)
 
 // 1. Приветствие
-console.log(`Привет, ${userNam}! Подводим итоги сессии.`)
+// IDE подсвятила ошибку, что переменной UserNam не существует и поэтому исправил на UserName. А ещё была ошибка со скобкой (let i = 1; i <= doneTasks; i++, я её закрыл
+console.log(`Привет, ${userName}! Подводим итоги сессии.`)
 
 // 2. Первая буква имени
-console.log(`Первая буква имени: ${userName[1]}`)
+// Выводилась второая буква имени. Исчисление начинается с нуля.
+console.log(`Первая буква имени: ${userName[0]}`) 
 
 // 3. Список выполненных заданий
-for (let i = 1; i < doneTasks; i++ {
+// Выводилось 1,2. i < doneTasks выполняется когда i только меньше, но не равен. Поэтому поменял на <=. А ещё можно написать console.log(i), что бы была трасировочная таблица
+for (let i = 1; i <= doneTasks; i++) { // Ошибка синтаксиса на строке 28. 
+  // console.log(i)
   console.log(`Задание ${i} — выполнено`)
 }
 
-// 4. Сколько заданий осталось до цели
-const remaining = doneTasks - taskGoal
+// 4. Сколько заданий осталось до цели 
+// Из готовых заданий вычиталась цель и сохранялось в переменную, означающую оставшееся количество. Пожэтому по логике поменял местами просто.
+const remaining = taskGoal - doneTasks 
 console.log(`До цели осталось: ${remaining}`)
 
-// 5. Потрачено времени (с учётом бонуса)
+// 5. Потрачено времени (с учётом бонуса) 
+// Сначала убедился, что totalMinutes считается правильно. Затем обратил внимание на bonusMinutes, который строка и преобразовал её в number
 const totalMinutes = doneTasks * minutesPerTask
-console.log(`Потрачено минут с бонусом: ${totalMinutes + bonusMinutes}`)
+// console.log(totalMinutes);
+console.log(`Потрачено минут с бонусом: ${totalMinutes + Number(bonusMinutes)}`)
 
 // 6. Прогресс в процентах
-const percent = doneTasks / taskGoal
+// Число в консоли было слишком больше. Потом заметил, что doneTasks / taskGoal не умножается на 100, что бы получились проценты
+const percent = (doneTasks / taskGoal) * 100
 console.log(`Прогресс: ${percent}%`)
 
 // 7. Чётность числа заданий
-if (doneTasks % 2 === 1) {
+if (doneTasks % 2 === 0) { // Когда проверяется чётность надо, что бы остаток от деления на 2 был === 0
   console.log("Чётное число заданий")
 } else {
   console.log("Нечётное число заданий")
